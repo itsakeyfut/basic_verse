@@ -128,3 +128,58 @@ else:
 
 Python のような C のような。logic 型の評価は `?` を末尾に付ける？
 
+## 関数
+
+> 関数 は基本的には、名前が付けられた 一連の式 です。
+
+> プログラムでは、関数をその名前で 呼び出す ことによってその関数を使用します。 この呼び出しによって関数が 起動 (アクティブ化) されます。 これが 関数呼び出し です。
+
+```verse
+name() : type =
+    codeblock
+```
+
+ちょっと Python っぽい何か
+
+> GetRandomInt(1, 10) 式を使って 1 ～ 10 のランダムな数値を生成するように式が設定されています。
+
+Verse の組み込み関数。
+
+例えば以下の様にネズミ捕り器の値段をランダムに変更できる。
+
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+using { /UnrealEngine.com/Temporary/Diagnostics }
+using { /Verse.org/Random }
+
+OnBegin<override>()<suspends> : void =
+    # Initialize Coins to 500. Because it is a var, you can change it later.
+    var Coins : int = 500
+
+    # Initialize CoinsPerMousetrap with a random integer between 1 and 100
+    CoinsPerMousetrap : int = GetRandomInt(1, 100)
+
+    # Print the current value of Coins (500) to the log.
+    Print("Coins starts at {Coins}.")
+
+    # Decrese Coins by CoinsPerMousetrap, and print the new value to the log.
+    set Coins = Coins - CoinsPerMousetrap
+    Print("After buying one mousetrap, Coins is {Coins}.")
+```
+
+## メソッド
+
+> 型にはその型に属する処理があるのと同じように、その型に属する関数もあります。 そのような関数は メソッド と呼ばれ、特別な方法で呼び出す必要があります。
+
+```verse
+Cat.Pounce()
+```
+
+## クラス
+
+> クラスは、同じような動作とプロパティを持つ要素の作成に使用できるテンプレートです。 クラスは 複合 型です。つまり、他の型のデータのバンドルで構成されます。
+
+> クラスを定義する場合に、そのクラスのデータを任意の サブクラス に 継承 させることができます。
+
+Epic Games 公式の Verse のレッスンにはクラスの記法を教えてくれなかった。

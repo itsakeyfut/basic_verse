@@ -107,3 +107,24 @@ DoThis() # This expression is
 not part of the indented
 comment
 ```
+
+## 条件式
+
+```verse
+var Tired : logic = false
+var SchoolTomorrow : logic = true
+```
+
+bool 型ではなく logic 型ってこと？
+
+```verse
+if (Tired? or SchoolTomorrow?):
+    set WhatToWatch = "your eyelids"
+else if (FriendsAvailable?):
+    set WhatToWatch = "a movie with your friends"
+else:
+    set WhatToWatch = "cartoons"
+```
+
+Python のような C のような。logic 型の評価は `?` を末尾に付ける？
+

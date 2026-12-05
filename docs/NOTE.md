@@ -64,3 +64,46 @@ set Coins = Coins - CoinsPerMousetrap
 `set` は Verse に組み込まれたキーワード。
 変数の値を変更する際に明示的に書いて使用できる。
 
+## コードコメント
+
+Verse にはコメントの書き方がいくつかあるみたい。
+
+### 単一行のコメント
+
+```verse
+1+2 # Hello
+```
+
+### インラインのブロックコメント
+
+```verse
+`<# inline comment #>+2
+```
+
+### 複数行のブロックコメント
+
+```verse
+DoThis()
+<# And they
+can run multiple
+long lines #>
+DoThat()
+```
+
+### ネスティングされたブロックコメント
+
+```verse
+<# Block comments nest <# like this #> #>
+```
+
+### インデントされたコメント
+
+```verse
+<#>
+    Here is a long
+    description spanning
+    multiple lines.
+DoThis() # This expression is
+not part of the indented
+comment
+```

@@ -271,3 +271,52 @@ BuyMousetrap() : void =
     Print("Mousetrap bought! You have {Coins} coins left.")
 ```
 
+## パラメータ
+
+> 関数シグネチャに パラメータ を追加することで、その関数が必要とする 入力 を定義することができます。
+
+> パラメータは、関数シグネチャで括弧の中に宣言されている定数です。 パラメータを設定すると、その関数の 本体 内で使用することができます。
+
+```verse
+name(parameter : type) : type =
+    codeblock
+```
+
+次の例では、CoinsPerMousetrap が関数 BuyMousetrap() のパラメータになっています。
+
+```verse
+var Coins : int = 500
+
+BuyMousetrap(CoinsPerMousetrap : int) : void =
+    set Coins = Coins - CoinsPerMousetrap
+    Print("Mousetrap bought! You have {Coins} coins left.")
+```
+
+## 引数
+
+> パラメータを受け取る関数を呼び出す場合、定数に値を代入する方法と同じ方法で、パラメータに値を代入しなくてはなりません。
+
+> 関数に代入された値は関数の 引数 と呼ばれます。
+
+```verse
+var Coins : int = 500
+# After this call, Coins is 490
+BuyMousetrap(CoinsPerMousetrap := 10)
+
+# After this call, Coins is 485
+BuyMousetrap(5)
+
+CoinsPerMousetrap : int = 20
+# After this call, Coins is 465
+BuyMousetrap(CoinsPerMousetrap)
+```
+
+## 複数のパラメータ
+
+> パラメータをカンマで区切れば、関数にいくつでもパラメータを定義することができます。
+
+```verse
+name(parameter : type, parameter : type) : type =
+    codeblock
+```
+

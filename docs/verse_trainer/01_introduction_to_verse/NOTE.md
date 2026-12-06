@@ -20,4 +20,4 @@ VerseTrainer が存在するのは、Verse には他の言語（Blueprint、C++�
 そして、このトラックが提供するのはまさにそれです。短いレッスンを受けた後、すぐに自動採点される演習に取り掛かることができます。
 
 > [!TIP]
-> The concept that surprises people most when coming from another language: Verse doesn't think in true/false booleans for its control flow, but in failure. You'll see this in detail in module 3 — for now, just remember that it exists.
+> 他の言語から移行してきた人にとって最も意外に感じられる概念は、Verseが制御フローにおいて「真／偽」というブール値ではなく、「失敗」という概念で処理を行うという点です。これについてはモジュール3で詳しく説明しますが、ひとまず、そのような仕組みがあることを覚えておいてください。

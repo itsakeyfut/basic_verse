@@ -430,3 +430,16 @@ else:
     Print("Catch some mice!")
 ```
 
+## ここまで学んでみて
+
+現状の Verse は UEFN の中でしか使えないため、多くを語ることはできないし、まだ重要な要素を学んでいない気がする。
+例えば、クラスや非同期処理など。
+UEFN をサンドボックスとするなら、Verse は今テスト期間であり、UE6が来年あたりに公開されることから、テスト期間はおおむね完了しているのかもしれない。
+
+構文の説明も少ない印象を感じた少なくとも Epic Games 公式のチュートリアルを一読した時点での感想だが。
+
+まだ学習は続くだろう。
+
+## 出典
+
+- [Learn the Basics of Writing Code in Verse](https://dev.epicgames.com/documentation/fortnite/learn-the-basics-of-writing-code-in-verse?lang=ja)

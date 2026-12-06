@@ -243,3 +243,31 @@ BuyMousetrap() : void =
     Print("mousetrap bought! You have {Coins} coins left.")
 ```
 
+## 結果と戻り値
+
+> 結果とは、関数が実行された (動作した) ときにその関数が返す値のことです。
+
+```verse
+MyFunction() : int =
+    return 5
+
+OnBegin<override>()<suspend> : void =
+    MyFunction() # result is 5
+```
+
+## 早期の return
+
+> プログラムで return 式が実行されると、関数のコード ブロックはすぐに終了します。 つまり、他のコードの前に return 式を配置すると後続のコードは実行されません。 これは、特定の条件が満たされた時点で関数を早期に終了する場合に便利です。
+
+```
+var Coins : int = -10
+CoinsPerMousetrap : int = 100
+
+BuyMousetrap() : void =
+    if (Coins < ):
+        Print("Error: Coins set to negative value")
+        return
+    set Coins = Coins - CoinsPerMousetrap
+    Print("Mousetrap bought! You have {Coins} coins left.")
+```
+

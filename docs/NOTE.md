@@ -320,3 +320,113 @@ name(parameter : type, parameter : type) : type =
     codeblock
 ```
 
+## 失敗しても大丈夫
+
+> Verse における「失敗」は特定の意味を持ちます。 必ずしも、「何かがうまくいかなかったこと」を指すわけではありません。 Verse では、プログラムの動作を制御する 1 つの方法となります。
+
+```verse
+var Tired: logic = false
+var WhatToWatch: string = "nothing"
+
+if (Tired?):
+    set WhatToWatch = "your eyelids"
+else:
+    set WhatToWatch = "cartoons"
+```
+
+> 質問を行うコードは失敗する可能性がある式として記述されています。 上の例では、Tired? は失敗する可能性がある式です。
+
+> 失敗する可能性がある式は、プログラムが完全に動作しなくなる可能性があるエラーを回避するために使用されます。 たとえば、ゼロを除算するのは不可能であることはご存じだと思います。 コードでこれを実行しようとすると、クラッシュする可能性があります。 ただし、次の Verse コードは問題なく実行されます。
+
+```verse
+if (5/0):
+    Print("Whoa!")
+else:
+    Print("You can't do that!")
+```
+
+> Verse でこのような類のエラーを回避するには、失敗する可能性がある式を失敗コンテキストで記述する必要があります。 失敗コンテキストを使用すると、失敗する可能性がある式において安全な形で失敗できるようになります。 上の例では、5/0 が失敗する可能性がある式、if() が失敗コンテキストとなっています。
+
+## 失敗する可能性がある式
+
+> Verse で失敗する可能性がある式を記述する方法はたくさんあります。 式が「はい」か「いいえ」で答える質問をしている場合、失敗する可能性が多分にあります。
+
+> 失敗する可能性がある式で尋ねられる質問には、次のようなものがあります。
+
+> ・これら 2 つの変数は互いに大きいか、小さいか、または等しいのか？
+
+> ・この変数は true に設定されているか？
+
+> ・この変数には値が設定されているか？
+
+> ・この式はエラーを引き起こすか？
+
+> これらの質問のいずれかの答えが「はい」であれば、式は成功します。 答えが「いいえ」の場合、式は失敗します。 成功または失敗の後に何が起こるかは、コードの記述方法によって異なります。
+
+## 比較式
+
+> < (より小さい)、 > (より大きい)、または <> (等しくない) などの比較演算子を使用する 比較式 は失敗する可能性があります。 次の例のうち、5 < 4 は失敗する可能性がある式です。
+
+```verse
+if (5 < 4):
+    Print("This will never print.")
+```
+
+> 5 < 4 という式は、「5 は 4 より小さいか？」と尋ねていることになります。 答えは いいえ です。式は失敗し、コード ブロック (if 式の下にインデントされている) は実行 されません。
+
+> 次の例と、失敗する可能性がある式 MousetrapsSet <> MiceCaught を見てみましょう。 これは、「MousetrapsSet と MiceCaught の値は等しくないか？」と尋ねています。
+
+```verse
+MousetrapsSet := 3
+MiceCaught := 0
+
+if (MousetrapsSet<>MiceCaught):
+    Print("Need more cheese!")
+```
+
+> 今回は、MousetrapsSet が 3 で MiceCaught が 0 であるため、質問に対する答えは「はい」となり、式は成功し、コード ブロックは実行されます。
+
+## 判定式
+
+> 演算子 and、or、not を使用する判定式は失敗する可能性があります。 次の例の失敗する可能性がある式 MousetrapsForSale > 0 and Coins >= MousetrapCost は、MousetrapsForSale は 5 (0 より大きい)、Coins は 30、 MousetrapCost は 20 (30 は 20 より大きい) であるため、成功します。 どちらの式も単独で成功するため、式全体が成功します。
+
+```verse
+MousetrapsForSale := 5
+MousetrapCost := 20
+Coins := 30
+
+if (MousetrapsForSale > 0 and Coins >= MousegrapCost):
+    Print("You can buy mouse traps.")
+```
+
+## クエリ式
+
+> クエリ式も失敗する可能性があります。 特定の値の確認に ? 演算子を使用して、クエリ式は、logic の値が true であるかどうかを確認します。 次の例では、MousetrapStoreOpen? は失敗する可能性がある式ですが、MousetrapStoreOpen が false であることから失敗します。
+
+```verse
+var MousetrapStoreOpen : logic = false
+
+if (MousetrapStoreOpen?):
+    Print("Come on in!")
+```
+
+## 失敗コンテキスト
+
+> 上記のすべてのコード例では、if 式は、() 内に含まれる失敗する可能性がある式の失敗コンテキストでした。 失敗コンテキストは、失敗した場合に何が起こるかを決定します。したがって、失敗する可能性がある式を安全な形で失敗させることができます。
+
+```verse
+MousetrapsSet:int = 5
+var MiceCaught:int = 0
+var BreakTime:logic = false
+
+if:
+    MousetrapsSet > 0
+    set BreakTime = true
+    MiceCaught > 0
+
+if (BreakTime?):
+    Print("Take a break!")
+else:
+    Print("Catch some mice!")
+```
+

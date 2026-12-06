@@ -14,3 +14,5 @@ NOTE.md に記載する内容は基本的には翻訳の内容です。
 | > [!IMPORTANT] | Important（紫） | 重要な情報            |
 | > [!WARNING]   | Warning（黄）   | 注意が必要なこと      |
 | > [!CAUTION]   | Caution（赤）   | 危険・避けるべきこｔ   |
+
+VerseTrainer の採点方式に関する記載は意図的に除外する。

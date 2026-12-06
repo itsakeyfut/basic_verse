@@ -20,6 +20,7 @@ failure_and_control_flow := class(creative_device):
             FortniteCharacter: fort_character = Player.GetFortCharacter[]
             set FirstPosition = FortniteCharacter.GetTransform()
         then:
+            # () を付けずに if の形式を記述するときは、if コード ブロック内のすべてのコードが成功した場合に実行されるコードに then を使用します。
             Print("Move or prepare to take damage!")
             Sleep(10.0)
         
